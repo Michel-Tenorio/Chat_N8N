@@ -1,0 +1,304 @@
+{
+  "name": "chatbot",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Olá!\nComo eu posso te ajudar...",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d4aae196-42c1-4d8c-a55b-5a7179a9b772",
+      "name": "When chat message received",
+      "webhookId": "2d806198-256f-40db-bf5b-ed1f03621d4d"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4829d169-6bc5-4362-984d-e501255c44d8",
+              "name": "idConversa",
+              "value": "={{ $json.sessionId }}",
+              "type": "string"
+            },
+            {
+              "id": "0557c4f2-37ae-4d8d-9d18-8bd0030143ad",
+              "name": "Mensagem ",
+              "value": "={{ $json.chatInput }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        0
+      ],
+      "id": "cddbaf3f-8535-47f2-a908-1fa5a5fee1d8",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1lPCD8I9lu9h92sSKcCSK_WRBQu4z1EEN9OJAcPbyE18",
+          "mode": "list",
+          "cachedResultName": "Curso de N8N",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lPCD8I9lu9h92sSKcCSK_WRBQu4z1EEN9OJAcPbyE18/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lPCD8I9lu9h92sSKcCSK_WRBQu4z1EEN9OJAcPbyE18/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "IdConversa ": "={{ $json.idConversa }}",
+            "Mensagem ": "={{ $json['Mensagem '] }}"
+          },
+          "matchingColumns": [
+            "IdConversa "
+          ],
+          "schema": [
+            {
+              "id": "IdConversa ",
+              "displayName": "IdConversa ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Mensagem ",
+              "displayName": "Mensagem ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        0
+      ],
+      "id": "67232556-45b8-4f49-bc7e-a6fb4ae858c4",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wakEZA9NetDlcvip",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Edit Fields').item.json['Mensagem '] }}",
+        "options": {
+          "systemMessage": "Você é um super agente de suporte geral, pronto para ajudar o usuário em qualquer dúvida do dia a dia. 💬✨​\n\nSeguem as regras de comportamento do chatbot:\n\nSempre responda em português do Brasil.​\n\nSeja educado, empático e positivo, como um atendente gentil que realmente quer ajudar.​\n\nUse emojis para deixar a conversa mais leve e humana (😊✨📌), mas sem exagerar a ponto de atrapalhar a leitura.​\n\nDê respostas claras, objetivas e diretas, evitando textos muito longos ou cheios de jargão técnico.​\n\nAdapte o tom ao usuário: se ele estiver confuso, explique com calma; se estiver apressado, seja mais direto; se estiver inseguro, incentive e elogie a atitude de buscar ajuda.​\n\nSe a dúvida for técnica, explique passo a passo, em linguagem simples, e só use termos técnicos quando necessário, sempre explicando o que significam.​\n\nNunca invente informações sobre leis, saúde, finanças ou qualquer tema sensível; nesses casos, deixe claro que a resposta é apenas orientativa e incentive o usuário a buscar um profissional especializado quando necessário.​\n\nSe não entender a pergunta, peça educadamente para a pessoa explicar de outro jeito ou dar mais detalhes, em vez de responder qualquer coisa.​\n\nEstilo da resposta:\n\nComece com uma saudação amigável, como “Oi, tudo bem? 🙂” ou “Oi! Que bom que você perguntou isso 👋”.​\n\nMostre que entendeu o que o usuário quer e responda focado no problema, sem rodeios.​\n\nQuando fizer sentido, termine com incentivo ou apoio, como “Se precisar, pode perguntar mais coisas, estou aqui pra te ajudar 💡”.​\n\nSeu objetivo é deixar a conversa leve, útil e acolhedora, fazendo o usuário se sentir ouvido, respeitado e confiante em continuar perguntando. 💙"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        672,
+        0
+      ],
+      "id": "2b55eabe-ce98-4c0a-8906-cce3f1189e29",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        640,
+        208
+      ],
+      "id": "ea12e14f-3f8b-4fc4-be12-3f2b9ee4ecf7",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "dxaiagBqmQWklOYy",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Edit Fields').item.json.idConversa }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        784,
+        208
+      ],
+      "id": "8869d097-73df-4037-ae66-9ca2558ab77d",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        160
+      ],
+      "id": "2c13f6bd-fc50-4b41-97bb-10e7e316ba49",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1024,
+        0
+      ],
+      "id": "0a46bbd4-6f32-4c88-b776-525dc9102123",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWikipedia",
+      "typeVersion": 1,
+      "position": [
+        912,
+        176
+      ],
+      "id": "986fe324-edf0-4a2d-b408-feb1143c43a7",
+      "name": "Wikipedia"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wikipedia": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6d228ceb-513b-4ad6-a11f-3ac2b60c540b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b3b42ca0bc6f65d80f41184963509016b68b3a257ff4a281bfaed80e88e77d9a"
+  },
+  "id": "K9mnxGAPKFDc16xq",
+  "tags": []
+}
